@@ -1,15 +1,33 @@
 # GradeGoal
 
-Install Node.js LTS from https://nodejs.org if needed. Open the extracted GradeGoal folder in VS Code. In Terminal → New Terminal run:
+GradeGoal calculates your current weighted average, the score you need to reach a target, and your projected final grade.
 
-    npm ci
-    npm test
-    npm start
+[Open GradeGoal](https://grade-goal.vercel.app)
 
-Open http://localhost:3000 and click Try an example. You should see 89.29% current, 91.67% needed and 88% projected. Change the slider and reload to check browser saving. Clear all removes the saved course. Press Ctrl+C in the terminal to stop. After npm ci you can also press F5 in VS Code.
+## Try the planner
 
-Use percentages with up to two decimal places. Blank means ungraded. The required score is rounded up and applies to the weighted average of all remaining assessments. No curves or extra credit.
+1. Choose **Try an example**. The current average is **89.29%**. Reaching 90% takes **91.67%** on the final.
+2. Move the **What if?** slider from 85% to 95%. The projected grade goes from **88%** to **91%**.
+3. Reload the page to restore the course. **Clear all** removes the saved course from this browser.
 
-The public folder contains the HTML, CSS and browser logic. server.js receives POST /api/calculate and returns the results from grades.js. Browser storage is the advanced feature for one student.
+For your own course, enter weights that add up to 100%. Leave ungraded scores blank and enter zero for work that received a zero. Use up to two decimal places. If several assessments are ungraded, the required score is their weighted average, rounded up to the next hundredth. The planner excludes curves and extra credit.
 
-For the assignment, push the project files to a public GitHub repository and import it into Vercel using the free plan. Use the folder containing server.js as the project root. Verify the example and /api/health on the public URL and confirm a new push redeploys. Include the repository, app and demo video links in your report.
+Saved courses stay in the browser on the device where you entered them. The Express server calculates grades without storing them.
+
+## Run locally
+
+Install [Node.js LTS](https://nodejs.org/) and run these commands in the project folder.
+
+```sh
+npm ci
+npm test
+npm start
+```
+
+Open [localhost:3000](http://localhost:3000). Press Ctrl+C to stop the server. In VS Code you can also press F5 after installing dependencies.
+
+## Deployment
+
+Vercel builds the Express app from the repository root on pushes to `main`. The browser files are in `public/`. The `POST /api/calculate` route in `server.js` uses `grades.js` to validate inputs and compute the results. The [health endpoint](https://grade-goal.vercel.app/api/health) returns `{"status":"ok"}` when the API is running.
+
+For the class report, include the [GitHub repository](https://github.com/SriM90/GradeGoal), the [live planner](https://grade-goal.vercel.app), and the demo video link.
