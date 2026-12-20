@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fd;color:#16294c;font:16px/1.5 system-ui,sans-serif}
+header,main{width:min(1050px,94%);margin:auto}
+header,.line,header strong{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:22px 0;border-bottom:1px solid #dae3f4}
+header strong{gap:0;font-size:23px;letter-spacing:-1px}
+svg{margin-right:10px}
+header span,a,button,summary,.forecast b,#value{color:#2256dc}
+button,a,summary{font:600 14px system-ui;cursor:pointer;text-decoration:none}
+button{background:none;border:none;padding:10px 0}
+button:hover,a:hover{text-decoration:underline}
+h1{font-size:clamp(32px,5vw,46px);letter-spacing:-2px;margin:34px 0 0}
+h2{margin:0;font-size:22px;letter-spacing:-.7px}
+p,small,.labels{color:#546684}
+main>p{margin:2px 0 28px}
+.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:start}
+form,section{background:white;border:1px solid #dfe6f4;border-radius:22px;padding:clamp(16px,3vw,30px);box-shadow:0 6px 24px #18377506;min-width:0}
+label,.labels,form p,.line{font-size:14px}
+label{display:block;font-weight:600;margin:20px 0 8px}
+small{font-weight:400;font-size:13px}
+input{font:inherit;font-size:16px;color:inherit;border:1px solid #d2dcef;border-radius:9px;min-width:0;width:100%;padding:11px 9px;background:#fcfdff}
+input:focus-visible,button:focus-visible{outline:3px solid #8bafff}
+#course{margin-top:7px;font-weight:400}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 21% 21% 24px;gap:8px;margin:10px 0;align-items:center}
+.row button{font-size:21px;color:#687998}
+input[type=number]{appearance:textfield;text-align:center}
+input::-webkit-inner-spin-button{appearance:none}
+#target{width:90px}
+hr{border:none;border-top:1px solid #e2e7f4;margin:18px 0}
+.primary{background:#2359e5;color:white;font-size:16px;width:100%;border-radius:10px;padding:14px;margin:8px 0}
+.primary:hover{background:#1746c5;text-decoration:none}
+#error,.invalid{color:#b32e30}
+.blue{background:linear-gradient(130deg,#245ce6,#183fae);color:white;text-align:center;margin-bottom:20px}
+.blue small{color:#e5efff}
+#dial{width:180px;aspect-ratio:1;margin:22px auto 12px;display:grid;place-items:center;background:conic-gradient(#9df1e0 var(--fill,0%),#ffffff32 0);border-radius:50%}
+#dial div{background:#2150ca;width:92%;height:92%;border-radius:50%;display:flex;flex-direction:column;justify-content:center}
+#average,#score{font-size:36px;letter-spacing:-1.6px;display:block}
+#dial span,#progress,#note,#needed{font-size:14px;color:#e3edff;overflow-wrap:anywhere}
+.blue hr{border-color:#ffffff40}
+#slider{accent-color:#245aed;padding:0;margin:12px 0 20px}
+.forecast{background:#eef4ff;padding:14px;border-radius:10px}
+.forecast b,#value{font-size:20px}
+details{margin:28px 0 60px;padding:20px 0;border-top:1px solid #dae3f4}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main,header{width:min(94%,580px)}.labels,small{font-size:12px}.row{gap:5px}.row input{padding:10px 5px}h1{margin-top:20px}}

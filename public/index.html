@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GradeGoal | Student grade planner</title>
+<link rel="stylesheet" href="styles.css"><script defer src="app.js"></script></head>
+<body>
+<header><strong><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#245aed"/><path d="M7 22l7-8 5 5 8-10m-7 0h7v7" fill="none" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg>Grade<span>Goal</span></strong><a href="#help">How it works</a></header>
+<main>
+<h1>Grade planner</h1><p>Track your weighted average and see what you need on your final.</p>
+<div class="grid">
+<form id="planner">
+<div class="line"><h2>Your course</h2><button type="button" id="example">Try an example</button></div>
+<label>Course name <small>(optional)</small><input id="course" maxlength="80" placeholder="e.g. Calculus I"></label>
+<p>Leave ungraded scores blank. Enter 0 only for a graded zero.</p>
+<div class="row labels"><span>Assessment</span><span>Grade %</span><span>Weight %</span></div>
+<div id="rows"></div>
+<div class="line"><button id="add" type="button">＋ Add assessment</button><small id="total"></small></div>
+<hr>
+<label class="line">Target course grade (%)<input id="target" type="number" required min="0" max="100" step=".01" value="90"></label>
+<p role="alert" id="error"></p>
+<button class="primary">Calculate grades</button>
+<div class="line"><small id="saved">Stored in this browser</small><button type="button" id="clear">Clear all</button></div>
+</form>
+<aside>
+<section class="blue" aria-live="polite">
+<div class="line"><h2>Your outlook</h2><small id="status">Ready to plan</small></div>
+<div id="dial"><div><b id="average">—</b><span>Current average</span></div></div>
+<div id="progress">Enter your grades to begin</div><hr>
+<span id="needed">Score needed</span><strong id="score">—</strong><div id="note"></div>
+</section>
+<section><h2>What if?</h2><label class="line">Remaining work average <b id="value">85%</b></label>
+<input aria-label="Remaining work average" type="range" value="85" id="slider" disabled>
+<div class="line forecast">Projected final grade <b id="projected">—</b></div></section>
+</aside></div>
+<details id="help"><summary>How are my grades calculated?</summary>
+<p>Use percentages from your syllabus. Weights must add to 100%. Your current average divides the sum of each graded score times its weight by the total graded weight.</p>
+<p>For example, 80% on work worth 75% earns 60 course points. To finish with 85%, you need 25 more points from the remaining 25%, so you need 100% on your final.</p>
+<p>With multiple blanks, the required score is their combined weighted average. It rounds up to the next hundredth. The slider models that same remaining work. Curves, dropped scores and extra credit are excluded.</p></details>
+</main></body></html>
